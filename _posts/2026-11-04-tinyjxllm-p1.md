@@ -1,9 +1,9 @@
 ---
-layout: distill
-og_image: /assets/img/tinyjxllm-p1-social.png
+layout: technical
+og_image: "/assets/img/tinyjxllm-p1-social.png"
 title: LLMs in JAX from scratch - Part 1
-description: >-
-  Build and pretrain a small language model in pure JAX.
+permalink: /blog/2026/tinyjxllm-p1/
+description: Build and pretrain a small language model in pure JAX.
 tags: llm
 giscus_comments: true
 date: 2026-11-04
@@ -19,14 +19,11 @@ chart:
   vega_lite: true
 tikzjax: true
 typograms: true
-
 authors:
   - name: Amine Andam
     affiliations:
       name: UM6P
-
 bibliography: 2026-11-04-tinyjxllm-p1.bib
-
 toc:
   - name: Excellent resources
   - name: Overall
@@ -60,47 +57,6 @@ toc:
       - name: Sampling results
       - name: Generated examples
   - name: What is next
-
-# Below is an example of injecting additional post-specific styles.
-# If you use this post as a template, delete this _styles block.
-_styles: >
-  @media (min-width: 1025px) {
-    d-article {
-      overflow-x: clip;
-      overflow-y: visible;
-    }
-    d-article > d-contents {
-      position: sticky;
-      top: 80px;
-      height: 0;
-      overflow: visible;
-      border-right: 0;
-    }
-    d-article > d-contents > nav {
-      height: max-content;
-      max-height: calc(100vh - 110px);
-      overflow-y: auto;
-      border-right: 1px solid var(--global-divider-color);
-    }
-  }
-  d-article d-math[block] {
-    display: flex;
-    justify-content: center;
-  }
-  .fake-img {
-    background: #bbb;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.1);
-    margin-bottom: 12px;
-  }
-  .fake-img p {
-    font-family: monospace;
-    color: white;
-    text-align: left;
-    margin: 12px 0;
-    text-align: center;
-    font-size: 16px;
-  }
 ---
 
 In this series of blog posts, I will build and train LLMs from scratch using JAX. By “from scratch,” I mean using only pure JAX (JAX arrays, pytrees, etc.), without using any other framework (e.g., Flax). I will create a tiny neural network library that implements all the components needed to train LLMs.
@@ -431,8 +387,10 @@ class Linear:
 
 I will build the transformer from four main components: token embeddings, normalization, multi-head attention, and a feed-forward network. The diagram shows how they fit together, with the transformer block repeated <d-math> L </d-math> times. Below, <d-math>X \in \{0, \ldots, |\mathcal{V}|-1\}^{B \times T}</d-math> denotes the input token IDs: a batch of <d-math>B</d-math> sequences, each of length <d-math>T</d-math>.
 
-<figure>
-  <img src="{{ 'assets/img/transformer_block_overview.svg' | relative_url }}" alt="Decoder-only transformer with final normalization and a language-model head" width="640" height="1010" style="display: block; width: 100%; max-width: 640px; height: auto; margin: 1.5rem auto;" loading="lazy">
+<figure class="article-diagram" style="--article-figure-width: 760px;">
+  <a href="{{ 'assets/img/transformer_block_overview.svg' | relative_url }}">
+    <img src="{{ 'assets/img/transformer_block_overview.svg' | relative_url }}" alt="Decoder-only transformer with final normalization and a language-model head" width="680" height="305" loading="lazy">
+  </a>
   <figcaption>Decoder-only transformer.</figcaption>
 </figure>
 
@@ -1216,18 +1174,17 @@ The table shows the highest-scoring setting per method. Overall is the equally w
 
 </div>
 
-
 Greedy has the highest grammar score (8.8) but the lowest creativity (2.2) among all 22 settings.
 
 The five highest overall scores are listed in the table below. Four of the five configurations use top-p.
 
-| Configuration | Grammar | Creativity | Consistency | Plot coherence | Overall |
-| --- | --- | --- | --- | --- | --- |
-| Top-p, T=0.7, p=0.975 | 8.33 | 3.50 | 6.00 | 5.50 | 5.83 |
-| Top-p, T=0.9, p=0.9 | 8.33 | 3.67 | 5.67 | 5.33 | 5.75 |
-| Random, T=0.7 | 8.17 | 3.67 | 6.00 | 4.83 | 5.67 |
-| Top-p, T=0.7, p=0.95 | 8.67 | 2.67 | 6.50 | 4.67 | 5.62 |
-| Top-p, T=0.9, p=0.95 | 8.33 | 4.17 | 5.33 | 4.67 | 5.62 |
+| Configuration         | Grammar | Creativity | Consistency | Plot coherence | Overall |
+| --------------------- | ------- | ---------- | ----------- | -------------- | ------- |
+| Top-p, T=0.7, p=0.975 | 8.33    | 3.50       | 6.00        | 5.50           | 5.83    |
+| Top-p, T=0.9, p=0.9   | 8.33    | 3.67       | 5.67        | 5.33           | 5.75    |
+| Random, T=0.7         | 8.17    | 3.67       | 6.00        | 4.83           | 5.67    |
+| Top-p, T=0.7, p=0.95  | 8.67    | 2.67       | 6.50        | 4.67           | 5.62    |
+| Top-p, T=0.9, p=0.95  | 8.33    | 4.17       | 5.33        | 4.67           | 5.62    |
 
 ### Generated examples
 
@@ -1245,16 +1202,12 @@ Illustrative examples from prompt P4. Generated wording is unchanged; only the t
 > Alice and Jack smiled and said, "We are happy to help. It made us feel good and strong!"
 > The girl gave them a big hug and thanked them again. Alice and Jack waved goodbye, knowing that they had done something kind and compassion.
 
-
-
 **Greedy**
 
 > "Hi, I'm Lucy. What's your name?" Alice said, "I'm Alice. I'm Alice." Lucy said, "Do you want to play with me?" Alice said, "Yes, let's play!"
 > Alice and Jack played together all day. They ran around the street and laughed. Alice was so happy to have a new friend.
 > At the end of the day, Alice said goodbye to Jack and thanked him for playing with her. She said, "Bye, Jack. See you soon!"
 > Alice and Jack waved goodbye and Alice went home. She was so happy to have made a new friend.
-
-
 
 **Top-k, T=0.9, k=50**
 
@@ -1267,7 +1220,7 @@ Illustrative examples from prompt P4. Generated wording is unchanged; only the t
 
 ## What is next
 
-Next, I will focus on optimizing the code. We will focus on: 
+Next, I will focus on optimizing the code. We will focus on:
 
 - How to profile JAX code
 - How to optimize the network layers and training code.

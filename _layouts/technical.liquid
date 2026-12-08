@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.liquid %}
+    {% al_folio_distill_runtime_scripts %}
+    <link rel="stylesheet" href="{{ '/assets/css/technical-article.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/technical-article.js' | relative_url }}"></script>
+  </head>
+  <body class="technical-page {% if site.navbar_fixed %}fixed-top-nav{% endif %}">
+    <d-front-matter>
+      <script type="text/json">
+        {
+          "title": {{ page.title | jsonify }},
+          "description": {{ page.description | jsonify }},
+          "published": "{{ page.date | date: '%B %d, %Y' }}",
+          "authors": [
+            {% for author in page.authors %}
+              {
+                "author": {{ author.name | jsonify }},
+                "authorURL": {{ author.url | default: '' | jsonify }},
+                "affiliations": [{"name": {{ author.affiliations.name | default: '' | jsonify }}}]
+              }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ]
+        }
+      </script>
+    </d-front-matter>
+    {% include header.liquid %}
+    <main class="article-shell" id="main-content">
+      <d-title class="article-header">
+        <h1>{{ page.title }}</h1>
+        <p class="article-description">{{ page.description }}</p>
+        <p class="article-meta">
+          {% for author in page.authors %}
+            {% if author.url -%}
+              <a href="{{ author.url }}">{{ author.name }}</a>
+            {%- else -%}
+              {{- author.name -}}
+            {%- endif %}
+            {% unless forloop.last %}, {% endunless %}
+          {% endfor %}
+          {% if page.authors.size > 0 -%}
+            <span aria-hidden="true">·</span>
+          {%- endif %}
+          <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+        </p>
+      </d-title>
+      <d-byline hidden></d-byline>
+      <nav class="article-contents" aria-label="Table of contents">
+        <span class="contents-label">Contents</span>
+        <ul class="contents-desktop">
+          {% for section in page.toc %}
+            <li>
+              {% if section.subsections.size > 0 %}
+                <details class="contents-section">
+                  <summary>
+                    <a href="#{{ section.name | slugify }}">{{ section.name }}</a>
+                    <span class="contents-arrow" aria-hidden="true">⌄</span>
+                  </summary>
+                  <ul class="contents-subsections">
+                    {% for subsection in section.subsections %}
+                      <li>
+                        <a href="#{{ subsection.name | slugify }}">{{ subsection.name }}</a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% else %}
+                <a href="#{{ section.name | slugify }}">{{ section.name }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        <details class="contents-mobile">
+          <summary>Contents <span class="contents-arrow" aria-hidden="true">⌄</span></summary>
+          <ul class="contents-mobile-links">
+            {% for section in page.toc %}
+              <li>
+                <a href="#{{ section.name | slugify }}">{{ section.name }}</a>
+                {% if section.subsections.size > 0 %}
+                  <ul>
+                    {% for subsection in section.subsections %}
+                      <li>
+                        <a href="#{{ subsection.name | slugify }}">{{ subsection.name }}</a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      </nav>
+      <d-article class="article-content">
+        {{ content }}
+      </d-article>
+      <d-appendix
+        class="article-appendix"
+        {% unless content contains '<d-cite' or content contains '<d-footnote' %}
+          hidden
+        {% endunless %}
+      >
+        <d-footnote-list></d-footnote-list>
+        <d-citation-list></d-citation-list>
+      </d-appendix>
+      {% if page.bibliography %}
+        <d-bibliography src="{{ page.bibliography | prepend: '/assets/bibliography/' | relative_url }}"></d-bibliography>
+      {% endif %}
+      {% if site.plugins contains 'al_comments' and page.giscus_comments %}
+        <div class="article-comments">{% include plugins/al_comments.liquid %}</div>
+      {% endif %}
+    </main>
+    {% include footer.liquid %}
+    {% include distill/scripts.liquid %}
+  </body>
+</html>

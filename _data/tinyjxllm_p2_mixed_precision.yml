@@ -1,0 +1,177 @@
+# Only the relevant functions and methods are shown; constructors and imports are omitted.
+
+transformer_before: |
+  ```python
+  class RMSNorm:
+      def __call__(self, x: Array) -> Array:
+          ms = jnp.mean(x**2, axis=-1, keepdims=True)
+          x = x * jax.lax.rsqrt(ms + self.eps) * self.gain
+          return x
+
+  class RoPE:
+      def __call__(self, x: Array, token_positions: Array) -> Array:
+          coses, sines = rope_rotations(max_seq_len=self.max_seq_len, d_h=self.d_h, theta=self.theta)
+          coses = coses[token_positions]
+          sines = sines[token_positions]
+          frst, scnd = jnp.unstack(rearrange(x, " ... (i j) -> ... i j", j=2), axis=-1)
+          x_sins = rearrange(jnp.stack([-scnd, frst], axis=-1), "... i j -> ... (i j)")
+          return x * coses + x_sins * sines
+
+  class MultiHeadSelfAttention:
+      def __call__(self, x: Array, token_positions: Array | None = None) -> Array:
+          with jax.named_scope("query"):
+              query = rearrange(self.w_query(x), "... seq (h d) -> ... h seq d ", h=self.num_heads)
+          with jax.named_scope("key"):
+              key = rearrange(self.w_key(x), "... seq (h d) -> ... h seq d ", h=self.num_heads)
+          with jax.named_scope("value"):
+              value = rearrange(self.w_value(x), "... seq (h d) -> ... h seq d ", h=self.num_heads)
+          if self.rope:
+              if token_positions is None:
+                  token_positions = jnp.arange(x.shape[-2])
+              token_positions = token_positions[..., None, :]
+              query = self.rope(query, token_positions)
+              key = self.rope(key, token_positions)
+          mask = jnp.tril(jnp.ones((x.shape[-2], x.shape[-2]), dtype=bool))
+          with jax.named_scope("attention"):
+              out = scaled_dot_product_attention(Q=query, K=key, V=value, mask=mask)
+          with jax.named_scope("out"):
+              out = rearrange(out, "... h seq d -> ... seq (h d)")
+              return self.w_output(out)
+
+  def cross_entropy_loss(logits: Array, targets: Array) -> Array:
+      logsumexp = jax.nn.logsumexp(logits, axis=-1)
+      z = jnp.take_along_axis(logits, targets[..., None], axis=-1)[..., 0]
+      return (logsumexp - z).mean()
+  ```
+
+transformer_after: |
+  ```python
+  def cast_tree_to_type(tree, dtype):
+      return jax.tree.map(
+          lambda x: x.astype(dtype) if jnp.issubdtype(x.dtype, jnp.floating) else x, tree
+      )
+
+  class RMSNorm:
+      def __call__(self, x: Array) -> Array:
+          x_dtype = x.dtype
+          x = x.astype(jnp.float32)
+          ms = jnp.mean(x**2, axis=-1, keepdims=True)
+          x = x * jax.lax.rsqrt(ms + self.eps) * self.gain.astype(jnp.float32)
+          return x.astype(x_dtype)
+
+  class RoPE:
+      def __call__(self, x: Array, token_positions: Array) -> Array:
+          x_dtype = x.dtype
+          x = x.astype(jnp.float32)
+
+          coses, sines = rope_rotations(max_seq_len=self.max_seq_len, d_h=self.d_h, theta=self.theta)
+          coses = coses[token_positions]
+          sines = sines[token_positions]
+          frst, scnd = jnp.unstack(rearrange(x, " ... (i j) -> ... i j", j=2), axis=-1)
+          x_sins = rearrange(jnp.stack([-scnd, frst], axis=-1), "... i j -> ... (i j)")
+          return (x * coses + x_sins * sines).astype(x_dtype)
+
+  class MultiHeadSelfAttention:
+      def __call__(self, x: Array, token_positions: Array | None = None) -> Array:
+          with jax.named_scope("query"):
+              query = rearrange(self.w_query(x), "... seq (h d) -> ... seq h d ", h=self.num_heads)
+          with jax.named_scope("key"):
+              key = rearrange(self.w_key(x), "... seq (h d) -> ... seq h d ", h=self.num_heads)
+          with jax.named_scope("value"):
+              value = rearrange(self.w_value(x), "... seq (h d) -> ... seq h d ", h=self.num_heads)
+          if self.rope:
+              if token_positions is None:
+                  token_positions = jnp.arange(x.shape[-2])
+              token_positions = token_positions[..., :, None]
+              query = self.rope(query, token_positions)
+              key = self.rope(key, token_positions)
+          with jax.named_scope("attention"):
+              out = jax.nn.dot_product_attention(
+                  query=query, key=key, value=value, is_causal=True
+              )  # ,implementation="cudnn")
+          with jax.named_scope("out"):
+              out = rearrange(out, "... seq h d -> ... seq (h d)")
+              return self.w_output(out)
+
+  def cross_entropy_loss(logits: Array, targets: Array) -> Array:
+      logits = logits.astype(jnp.float32)
+      logsumexp = jax.nn.logsumexp(logits, axis=-1)
+      z = jnp.take_along_axis(logits, targets[..., None], axis=-1)[..., 0]
+      return (logsumexp - z).mean()
+  ```
+
+training_before: |
+  ```python
+  @jax.jit
+  def loss_fn(model, x, y):
+      y_hat = model(token_ids=x)
+      return cross_entropy_loss(logits=y_hat, targets=y)
+
+  @jax.jit(donate_argnums=(0, 1))
+  def train_step(model, optim_state, x, y):
+      with jax.named_scope("forward_backward"):
+          loss, grads = jax.value_and_grad(loss_fn)(model, x, y)
+      grad_norm = global_norm(grads)
+      if args.clip_grads > 0:
+          grads = clip_grads(grads, args.clip_grads, eps=args.optim_eps, norm=grad_norm)
+      with jax.named_scope("update"):
+          model, optim_state = optim_update(model=model, grad=grads, state=optim_state)
+      return model, optim_state, (loss, grad_norm)
+
+  @partial(jax.profiler.annotate_function, name="evaluate_step")
+  def evaluate_step(model, val_data):
+      total, count = 0.0, 0
+      for x, y in iterate_eval_data(val_data, args.batch_size, args.context_length):
+          total += loss_fn(model, x, y) * x.size
+          count += x.size
+      return float(total) / count
+  ```
+
+training_after: |
+  ```python
+  DTYPES = {"fp32": jnp.float32, "fp16": jnp.float16, "bfp16": jnp.bfloat16}
+  train_dtype = DTYPES[args.precision]
+  mpt_scale = jnp.array(args.scale if args.precision == "fp16" else 1.0)
+
+  @jax.jit
+  def loss_fn(model, x, y):
+      model_mpt = cast_tree_to_type(model, dtype=train_dtype)
+      y_hat = model_mpt(token_ids=x)
+      return mpt_scale * cross_entropy_loss(logits=y_hat, targets=y)
+
+  @jax.jit(donate_argnums=(0, 1))
+  def train_step(model, optim_state, x, y):
+      with jax.named_scope("forward_backward"):
+          loss, grads = jax.value_and_grad(loss_fn)(model, x, y)
+      # unscale when using fp16
+      if args.precision == "fp16":
+          loss = loss / mpt_scale
+          grads = jax.tree.map(lambda g: g / mpt_scale, grads)
+      grad_norm = global_norm(grads)
+      if args.clip_grads > 0:
+          grads = clip_grads(grads, args.clip_grads, eps=args.optim_eps, norm=grad_norm)
+      with jax.named_scope("update"):
+          if args.precision == "fp16":
+              finite = jnp.isfinite(grad_norm)
+              model, optim_state = jax.lax.cond(
+                  finite,
+                  lambda _: optim_update(model=model, grad=grads, state=optim_state),
+                  lambda _: (model, optim_state),
+                  None,
+              )
+          else:
+              finite = True
+              model, optim_state = optim_update(model=model, grad=grads, state=optim_state)
+      return model, optim_state, (loss, grad_norm, finite)
+
+  @partial(jax.profiler.annotate_function, name="evaluate_step")
+  def evaluate_step(model, val_data):
+      total, count = 0.0, 0
+      for x, y in iterate_eval_data(val_data, args.batch_size, args.context_length):
+          total += (loss_fn(model, x, y) / mpt_scale) * x.size
+          count += x.size
+      return float(total) / count
+
+  parser.add_argument("--precision", choices=["fp32", "fp16", "bfp16"], default="fp32")
+  parser.add_argument("--scale", type=float, default=1024)
+  ```

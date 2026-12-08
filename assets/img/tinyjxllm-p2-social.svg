@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">LLMs in JAX from scratch — Part 2</title>
+  <desc id="description">Profiling and mixed precision. A blog post by Amine Andam.</desc>
+  <rect width="1200" height="630" fill="white"/>
+  <rect width="1200" height="8" fill="#b509ac"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="76" y="146" font-size="82" font-weight="700" fill="#111">LLMs in JAX</text>
+    <text x="76" y="234" font-size="82" font-weight="700" fill="#111">from scratch</text>
+    <text x="76" y="308" font-size="34" fill="#555">Part 2 · Profiling and mixed precision</text>
+    <path d="M76 526 H1124" stroke="#ddd"/>
+    <text x="76" y="576" font-size="26" fill="#111">Amine Andam</text>
+    <text x="1124" y="576" font-size="24" text-anchor="end" fill="#666">amineandam04.github.io</text>
+  </g>
+</svg>
