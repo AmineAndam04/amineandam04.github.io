@@ -1,0 +1,4501 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="100%"
+   viewBox="0 0 1200 752"
+   role="img"
+   version="1.1"
+   id="svg421"
+   sodipodi:docname="loss_memory_comparison.svg"
+   inkscape:version="1.3.1 (91b66b0, 2023-11-16)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:c2pa="http://c2pa.org/manifest">
+  <sodipodi:namedview
+     id="namedview421"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.82"
+     inkscape:cx="478.04878"
+     inkscape:cy="376.21951"
+     inkscape:window-width="1920"
+     inkscape:window-height="944"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg421" />
+  <title
+     id="title1">Memory used by the cross-entropy loss: log_softmax then take_along_axis versus logsumexp</title>
+  <desc
+     id="desc1">Top row: logits (B,T,V) go through log_softmax into a second full (B,T,V) array of which only one value per row is used, then take_along_axis gives a (B,T) vector and the loss. Bottom row: logsumexp and take_along_axis read the logits directly and produce two (B,T) vectors, which are subtracted to give the loss.</desc>
+  <defs
+     id="defs1">
+    <marker
+       id="arrow"
+       viewBox="0 0 10 10"
+       refX="8"
+       refY="5"
+       markerWidth="6"
+       markerHeight="6"
+       orient="auto-start-reverse">
+      <path
+         d="M2 1L8 5L2 9"
+         fill="none"
+         stroke="#898781"
+         stroke-width="1.5"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path1" />
+    </marker>
+    <pattern
+       id="hatch"
+       patternUnits="userSpaceOnUse"
+       width="7"
+       height="7"
+       patternTransform="rotate(45)">
+      <rect
+         width="7"
+         height="7"
+         fill="#f4f2ec"
+         id="rect1" />
+      <line
+         x1="0"
+         y1="0"
+         x2="0"
+         y2="7"
+         stroke="#b4b2a9"
+         stroke-width="1.6"
+         id="line1" />
+    </pattern>
+  </defs>
+  <rect
+     x="10"
+     y="10"
+     width="1180"
+     height="280"
+     rx="14"
+     fill="#fcfcfb"
+     stroke="#d6d4cd"
+     stroke-width="0.75"
+     id="rect2" />
+  <rect
+     x="30"
+     y="26"
+     width="70"
+     height="26"
+     rx="13"
+     fill="#faece7"
+     stroke="#993c1d"
+     stroke-width="0.75"
+     id="rect3" />
+  <text
+     x="65.0"
+     y="39"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13"
+     font-weight="500"
+     fill="#712b13"
+     id="text3">Before</text>
+  <rect
+     x="40.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect4" />
+  <rect
+     x="58.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect5" />
+  <rect
+     x="76.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect6" />
+  <rect
+     x="94.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect7" />
+  <rect
+     x="112.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect8" />
+  <rect
+     x="130.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect9" />
+  <rect
+     x="148.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect10" />
+  <rect
+     x="166.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect11" />
+  <rect
+     x="184.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect12" />
+  <rect
+     x="202.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect13" />
+  <rect
+     x="220.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect14" />
+  <rect
+     x="238.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect15" />
+  <rect
+     x="256.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect16" />
+  <rect
+     x="274.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect17" />
+  <rect
+     x="292.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect18" />
+  <rect
+     x="310.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect19" />
+  <rect
+     x="40.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect20" />
+  <rect
+     x="58.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect21" />
+  <rect
+     x="76.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect22" />
+  <rect
+     x="94.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect23" />
+  <rect
+     x="112.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect24" />
+  <rect
+     x="130.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect25" />
+  <rect
+     x="148.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect26" />
+  <rect
+     x="166.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect27" />
+  <rect
+     x="184.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect28" />
+  <rect
+     x="202.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect29" />
+  <rect
+     x="220.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect30" />
+  <rect
+     x="238.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect31" />
+  <rect
+     x="256.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect32" />
+  <rect
+     x="274.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect33" />
+  <rect
+     x="292.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect34" />
+  <rect
+     x="310.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect35" />
+  <rect
+     x="40.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect36" />
+  <rect
+     x="58.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect37" />
+  <rect
+     x="76.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect38" />
+  <rect
+     x="94.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect39" />
+  <rect
+     x="112.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect40" />
+  <rect
+     x="130.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect41" />
+  <rect
+     x="148.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect42" />
+  <rect
+     x="166.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect43" />
+  <rect
+     x="184.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect44" />
+  <rect
+     x="202.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect45" />
+  <rect
+     x="220.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect46" />
+  <rect
+     x="238.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect47" />
+  <rect
+     x="256.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect48" />
+  <rect
+     x="274.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect49" />
+  <rect
+     x="292.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect50" />
+  <rect
+     x="310.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect51" />
+  <rect
+     x="40.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect52" />
+  <rect
+     x="58.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect53" />
+  <rect
+     x="76.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect54" />
+  <rect
+     x="94.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect55" />
+  <rect
+     x="112.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect56" />
+  <rect
+     x="130.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect57" />
+  <rect
+     x="148.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect58" />
+  <rect
+     x="166.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect59" />
+  <rect
+     x="184.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect60" />
+  <rect
+     x="202.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect61" />
+  <rect
+     x="220.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect62" />
+  <rect
+     x="238.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect63" />
+  <rect
+     x="256.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect64" />
+  <rect
+     x="274.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect65" />
+  <rect
+     x="292.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect66" />
+  <rect
+     x="310.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect67" />
+  <rect
+     x="40.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect68" />
+  <rect
+     x="58.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect69" />
+  <rect
+     x="76.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect70" />
+  <rect
+     x="94.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect71" />
+  <rect
+     x="112.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect72" />
+  <rect
+     x="130.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect73" />
+  <rect
+     x="148.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect74" />
+  <rect
+     x="166.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect75" />
+  <rect
+     x="184.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect76" />
+  <rect
+     x="202.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect77" />
+  <rect
+     x="220.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect78" />
+  <rect
+     x="238.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect79" />
+  <rect
+     x="256.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect80" />
+  <rect
+     x="274.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect81" />
+  <rect
+     x="292.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect82" />
+  <rect
+     x="310.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect83" />
+  <rect
+     x="40.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect84" />
+  <rect
+     x="58.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect85" />
+  <rect
+     x="76.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect86" />
+  <rect
+     x="94.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect87" />
+  <rect
+     x="112.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect88" />
+  <rect
+     x="130.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect89" />
+  <rect
+     x="148.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect90" />
+  <rect
+     x="166.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect91" />
+  <rect
+     x="184.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect92" />
+  <rect
+     x="202.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect93" />
+  <rect
+     x="220.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect94" />
+  <rect
+     x="238.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect95" />
+  <rect
+     x="256.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect96" />
+  <rect
+     x="274.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect97" />
+  <rect
+     x="292.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect98" />
+  <rect
+     x="310.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect99" />
+  <rect
+     x="40.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect100" />
+  <rect
+     x="58.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect101" />
+  <rect
+     x="76.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect102" />
+  <rect
+     x="94.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect103" />
+  <rect
+     x="112.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect104" />
+  <rect
+     x="130.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect105" />
+  <rect
+     x="148.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect106" />
+  <rect
+     x="166.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect107" />
+  <rect
+     x="184.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect108" />
+  <rect
+     x="202.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect109" />
+  <rect
+     x="220.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect110" />
+  <rect
+     x="238.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect111" />
+  <rect
+     x="256.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect112" />
+  <rect
+     x="274.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect113" />
+  <rect
+     x="292.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect114" />
+  <rect
+     x="310.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect115" />
+  <rect
+     x="40.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect116" />
+  <rect
+     x="58.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect117" />
+  <rect
+     x="76.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect118" />
+  <rect
+     x="94.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect119" />
+  <rect
+     x="112.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect120" />
+  <rect
+     x="130.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect121" />
+  <rect
+     x="148.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect122" />
+  <rect
+     x="166.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect123" />
+  <rect
+     x="184.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect124" />
+  <rect
+     x="202.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect125" />
+  <rect
+     x="220.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect126" />
+  <rect
+     x="238.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect127" />
+  <rect
+     x="256.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect128" />
+  <rect
+     x="274.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect129" />
+  <rect
+     x="292.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect130" />
+  <rect
+     x="310.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect131" />
+  <text
+     x="184.0"
+     y="246"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="14"
+     font-weight="500"
+     fill="#085041"
+     id="text131">logits</text>
+  <text
+     x="184.0"
+     y="264"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13"
+     font-weight="400"
+     fill="#6b6a65"
+     id="text132">(B, T, V)</text>
+  <path
+     d="M344 154 L484 154"
+     fill="none"
+     stroke="#898781"
+     stroke-width="1.6"
+     marker-end="url(#arrow)"
+     id="path132" />
+  <text
+     x="414"
+     y="138"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+     font-size="14"
+     font-weight="400"
+     fill="#0b0b0b"
+     id="text133">log_softmax</text>
+  <rect
+     x="500.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect133" />
+  <rect
+     x="518.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect134" />
+  <rect
+     x="536.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect135" />
+  <rect
+     x="572.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect136" />
+  <rect
+     x="590.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect137" />
+  <rect
+     x="608.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect138" />
+  <rect
+     x="626.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect139" />
+  <rect
+     x="644.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect140" />
+  <rect
+     x="662.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect141" />
+  <rect
+     x="680.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect142" />
+  <rect
+     x="698.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect143" />
+  <rect
+     x="716.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect144" />
+  <rect
+     x="734.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect145" />
+  <rect
+     x="752.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect146" />
+  <rect
+     x="770.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect147" />
+  <rect
+     x="500.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect148" />
+  <rect
+     x="518.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect149" />
+  <rect
+     x="536.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect150" />
+  <rect
+     x="554.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect151" />
+  <rect
+     x="572.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect152" />
+  <rect
+     x="590.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect153" />
+  <rect
+     x="608.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect154" />
+  <rect
+     x="626.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect155" />
+  <rect
+     x="644.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect156" />
+  <rect
+     x="662.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect157" />
+  <rect
+     x="680.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect158" />
+  <rect
+     x="698.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect159" />
+  <rect
+     x="734.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect160" />
+  <rect
+     x="752.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect161" />
+  <rect
+     x="770.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect162" />
+  <rect
+     x="500.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect163" />
+  <rect
+     x="518.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect164" />
+  <rect
+     x="536.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect165" />
+  <rect
+     x="554.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect166" />
+  <rect
+     x="572.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect167" />
+  <rect
+     x="590.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect168" />
+  <rect
+     x="608.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect169" />
+  <rect
+     x="626.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect170" />
+  <rect
+     x="662.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect171" />
+  <rect
+     x="680.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect172" />
+  <rect
+     x="698.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect173" />
+  <rect
+     x="716.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect174" />
+  <rect
+     x="734.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect175" />
+  <rect
+     x="752.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect176" />
+  <rect
+     x="770.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect177" />
+  <rect
+     x="500.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect178" />
+  <rect
+     x="536.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect179" />
+  <rect
+     x="554.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect180" />
+  <rect
+     x="572.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect181" />
+  <rect
+     x="590.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect182" />
+  <rect
+     x="608.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect183" />
+  <rect
+     x="626.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect184" />
+  <rect
+     x="644.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect185" />
+  <rect
+     x="662.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect186" />
+  <rect
+     x="680.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect187" />
+  <rect
+     x="698.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect188" />
+  <rect
+     x="716.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect189" />
+  <rect
+     x="734.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect190" />
+  <rect
+     x="752.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect191" />
+  <rect
+     x="770.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect192" />
+  <rect
+     x="500.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect193" />
+  <rect
+     x="518.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect194" />
+  <rect
+     x="536.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect195" />
+  <rect
+     x="554.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect196" />
+  <rect
+     x="572.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect197" />
+  <rect
+     x="590.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect198" />
+  <rect
+     x="608.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect199" />
+  <rect
+     x="626.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect200" />
+  <rect
+     x="644.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect201" />
+  <rect
+     x="662.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect202" />
+  <rect
+     x="680.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect203" />
+  <rect
+     x="698.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect204" />
+  <rect
+     x="716.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect205" />
+  <rect
+     x="734.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect206" />
+  <rect
+     x="770.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect207" />
+  <rect
+     x="500.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect208" />
+  <rect
+     x="518.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect209" />
+  <rect
+     x="536.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect210" />
+  <rect
+     x="554.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect211" />
+  <rect
+     x="572.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect212" />
+  <rect
+     x="608.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect213" />
+  <rect
+     x="626.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect214" />
+  <rect
+     x="644.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect215" />
+  <rect
+     x="662.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect216" />
+  <rect
+     x="680.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect217" />
+  <rect
+     x="698.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect218" />
+  <rect
+     x="716.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect219" />
+  <rect
+     x="734.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect220" />
+  <rect
+     x="752.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect221" />
+  <rect
+     x="770.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect222" />
+  <rect
+     x="500.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect223" />
+  <rect
+     x="518.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect224" />
+  <rect
+     x="536.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect225" />
+  <rect
+     x="554.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect226" />
+  <rect
+     x="572.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect227" />
+  <rect
+     x="590.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect228" />
+  <rect
+     x="608.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect229" />
+  <rect
+     x="626.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect230" />
+  <rect
+     x="644.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect231" />
+  <rect
+     x="662.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect232" />
+  <rect
+     x="698.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect233" />
+  <rect
+     x="716.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect234" />
+  <rect
+     x="734.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect235" />
+  <rect
+     x="752.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect236" />
+  <rect
+     x="770.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect237" />
+  <rect
+     x="500.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect238" />
+  <rect
+     x="518.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect239" />
+  <rect
+     x="554.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect240" />
+  <rect
+     x="572.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect241" />
+  <rect
+     x="590.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect242" />
+  <rect
+     x="608.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect243" />
+  <rect
+     x="626.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect244" />
+  <rect
+     x="644.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect245" />
+  <rect
+     x="662.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect246" />
+  <rect
+     x="680.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect247" />
+  <rect
+     x="698.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect248" />
+  <rect
+     x="716.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect249" />
+  <rect
+     x="734.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect250" />
+  <rect
+     x="752.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect251" />
+  <rect
+     x="770.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="url(#hatch)"
+     stroke="#c9c7bf"
+     stroke-width="0.5"
+     id="rect252" />
+  <rect
+     x="554.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect253" />
+  <rect
+     x="716.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect254" />
+  <rect
+     x="644.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect255" />
+  <rect
+     x="518.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect256" />
+  <rect
+     x="752.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect257" />
+  <rect
+     x="590.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect258" />
+  <rect
+     x="680.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect259" />
+  <rect
+     x="536.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect260" />
+  <rect
+     x="598.0"
+     y="139"
+     width="92"
+     height="30"
+     rx="15"
+     fill="#fcfcfb"
+     stroke="#b4b2a9"
+     stroke-width="1"
+     id="rect261" />
+  <text
+     x="644.0"
+     y="154"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="14"
+     font-weight="500"
+     fill="#5f5e5a"
+     id="text261">unused</text>
+  <text
+     x="644.0"
+     y="264"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13"
+     font-weight="400"
+     fill="#6b6a65"
+     id="text262">(B, T, V)</text>
+  <path
+     d="M804 154 L956 154"
+     fill="none"
+     stroke="#898781"
+     stroke-width="1.6"
+     marker-end="url(#arrow)"
+     id="path262" />
+  <text
+     x="880"
+     y="138"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+     font-size="14"
+     font-weight="400"
+     fill="#0b0b0b"
+     id="text263">take_along_axis</text>
+  <rect
+     x="970.6"
+     y="82.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect263" />
+  <rect
+     x="970.6"
+     y="100.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect264" />
+  <rect
+     x="970.6"
+     y="118.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect265" />
+  <rect
+     x="970.6"
+     y="136.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect266" />
+  <rect
+     x="970.6"
+     y="154.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect267" />
+  <rect
+     x="970.6"
+     y="172.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect268" />
+  <rect
+     x="970.6"
+     y="190.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect269" />
+  <rect
+     x="970.6"
+     y="208.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect270" />
+  <text
+     x="979.0"
+     y="264"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13"
+     font-weight="400"
+     fill="#6b6a65"
+     id="text270">(B, T)</text>
+  <path
+     d="M1002 154 L1066 154"
+     fill="none"
+     stroke="#898781"
+     stroke-width="1.6"
+     marker-end="url(#arrow)"
+     id="path270" />
+  <rect
+     x="1070"
+     y="134"
+     width="110"
+     height="40"
+     rx="9"
+     fill="#fcfcfb"
+     stroke="#b8b6af"
+     stroke-width="1"
+     id="rect271" />
+  <text
+     x="1125"
+     y="154"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="15"
+     font-weight="500"
+     fill="#0b0b0b"
+     id="text271">loss</text>
+  <rect
+     x="10"
+     y="306"
+     width="1180"
+     height="436"
+     rx="14"
+     fill="#fcfcfb"
+     stroke="#d6d4cd"
+     stroke-width="0.75"
+     id="rect272" />
+  <rect
+     x="30"
+     y="322"
+     width="70"
+     height="26"
+     rx="13"
+     fill="#e1f5ee"
+     stroke="#0f6e56"
+     stroke-width="0.75"
+     id="rect273" />
+  <text
+     x="65.0"
+     y="335"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13"
+     font-weight="500"
+     fill="#085041"
+     id="text273">After</text>
+  <rect
+     x="40.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect274" />
+  <rect
+     x="58.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect275" />
+  <rect
+     x="76.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect276" />
+  <rect
+     x="94.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect277" />
+  <rect
+     x="112.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect278" />
+  <rect
+     x="130.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect279" />
+  <rect
+     x="148.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect280" />
+  <rect
+     x="166.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect281" />
+  <rect
+     x="184.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect282" />
+  <rect
+     x="202.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect283" />
+  <rect
+     x="220.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect284" />
+  <rect
+     x="238.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect285" />
+  <rect
+     x="256.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect286" />
+  <rect
+     x="274.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect287" />
+  <rect
+     x="292.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect288" />
+  <rect
+     x="310.6"
+     y="466.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect289" />
+  <rect
+     x="40.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect290" />
+  <rect
+     x="58.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect291" />
+  <rect
+     x="76.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect292" />
+  <rect
+     x="94.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect293" />
+  <rect
+     x="112.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect294" />
+  <rect
+     x="130.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect295" />
+  <rect
+     x="148.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect296" />
+  <rect
+     x="166.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect297" />
+  <rect
+     x="184.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect298" />
+  <rect
+     x="202.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect299" />
+  <rect
+     x="220.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect300" />
+  <rect
+     x="238.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect301" />
+  <rect
+     x="256.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect302" />
+  <rect
+     x="274.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect303" />
+  <rect
+     x="292.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect304" />
+  <rect
+     x="310.6"
+     y="484.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect305" />
+  <rect
+     x="40.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect306" />
+  <rect
+     x="58.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect307" />
+  <rect
+     x="76.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect308" />
+  <rect
+     x="94.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect309" />
+  <rect
+     x="112.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect310" />
+  <rect
+     x="130.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect311" />
+  <rect
+     x="148.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect312" />
+  <rect
+     x="166.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect313" />
+  <rect
+     x="184.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect314" />
+  <rect
+     x="202.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect315" />
+  <rect
+     x="220.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect316" />
+  <rect
+     x="238.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect317" />
+  <rect
+     x="256.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect318" />
+  <rect
+     x="274.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect319" />
+  <rect
+     x="292.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect320" />
+  <rect
+     x="310.6"
+     y="502.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect321" />
+  <rect
+     x="40.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect322" />
+  <rect
+     x="58.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect323" />
+  <rect
+     x="76.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect324" />
+  <rect
+     x="94.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect325" />
+  <rect
+     x="112.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect326" />
+  <rect
+     x="130.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect327" />
+  <rect
+     x="148.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect328" />
+  <rect
+     x="166.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect329" />
+  <rect
+     x="184.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect330" />
+  <rect
+     x="202.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect331" />
+  <rect
+     x="220.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect332" />
+  <rect
+     x="238.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect333" />
+  <rect
+     x="256.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect334" />
+  <rect
+     x="274.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect335" />
+  <rect
+     x="292.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect336" />
+  <rect
+     x="310.6"
+     y="520.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect337" />
+  <rect
+     x="40.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect338" />
+  <rect
+     x="58.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect339" />
+  <rect
+     x="76.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect340" />
+  <rect
+     x="94.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect341" />
+  <rect
+     x="112.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect342" />
+  <rect
+     x="130.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect343" />
+  <rect
+     x="148.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect344" />
+  <rect
+     x="166.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect345" />
+  <rect
+     x="184.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect346" />
+  <rect
+     x="202.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect347" />
+  <rect
+     x="220.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect348" />
+  <rect
+     x="238.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect349" />
+  <rect
+     x="256.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect350" />
+  <rect
+     x="274.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect351" />
+  <rect
+     x="292.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect352" />
+  <rect
+     x="310.6"
+     y="538.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect353" />
+  <rect
+     x="40.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect354" />
+  <rect
+     x="58.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect355" />
+  <rect
+     x="76.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect356" />
+  <rect
+     x="94.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect357" />
+  <rect
+     x="112.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect358" />
+  <rect
+     x="130.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect359" />
+  <rect
+     x="148.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect360" />
+  <rect
+     x="166.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect361" />
+  <rect
+     x="184.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect362" />
+  <rect
+     x="202.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect363" />
+  <rect
+     x="220.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect364" />
+  <rect
+     x="238.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect365" />
+  <rect
+     x="256.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect366" />
+  <rect
+     x="274.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect367" />
+  <rect
+     x="292.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect368" />
+  <rect
+     x="310.6"
+     y="556.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect369" />
+  <rect
+     x="40.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect370" />
+  <rect
+     x="58.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect371" />
+  <rect
+     x="76.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect372" />
+  <rect
+     x="94.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect373" />
+  <rect
+     x="112.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect374" />
+  <rect
+     x="130.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect375" />
+  <rect
+     x="148.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect376" />
+  <rect
+     x="166.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect377" />
+  <rect
+     x="184.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect378" />
+  <rect
+     x="202.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect379" />
+  <rect
+     x="220.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect380" />
+  <rect
+     x="238.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect381" />
+  <rect
+     x="256.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect382" />
+  <rect
+     x="274.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect383" />
+  <rect
+     x="292.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect384" />
+  <rect
+     x="310.6"
+     y="574.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect385" />
+  <rect
+     x="40.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect386" />
+  <rect
+     x="58.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect387" />
+  <rect
+     x="76.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect388" />
+  <rect
+     x="94.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect389" />
+  <rect
+     x="112.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect390" />
+  <rect
+     x="130.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect391" />
+  <rect
+     x="148.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#5dcaa5"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect392" />
+  <rect
+     x="166.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect393" />
+  <rect
+     x="184.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect394" />
+  <rect
+     x="202.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect395" />
+  <rect
+     x="220.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect396" />
+  <rect
+     x="238.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect397" />
+  <rect
+     x="256.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#e1f5ee"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect398" />
+  <rect
+     x="274.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect399" />
+  <rect
+     x="292.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect400" />
+  <rect
+     x="310.6"
+     y="592.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#9fe1cb"
+     stroke="none"
+     stroke-width="0.75"
+     id="rect401" />
+  <text
+     x="184.0"
+     y="630.0"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="14"
+     font-weight="500"
+     fill="#085041"
+     id="text401">logits</text>
+  <text
+     x="184.0"
+     y="648.0"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13"
+     font-weight="400"
+     fill="#6b6a65"
+     id="text402">(B, T, V)</text>
+  <path
+     d="M328 524.0 L352 524.0 L352 444.0 L962 444.0"
+     fill="none"
+     stroke="#898781"
+     stroke-width="1.6"
+     marker-end="url(#arrow)"
+     id="path402" />
+  <text
+     x="660"
+     y="428.0"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+     font-size="14"
+     font-weight="400"
+     fill="#0b0b0b"
+     id="text403">logsumexp</text>
+  <path
+     d="M328 552.0 L352 552.0 L352 632.0 L962 632.0"
+     fill="none"
+     stroke="#898781"
+     stroke-width="1.6"
+     marker-end="url(#arrow)"
+     id="path403" />
+  <text
+     x="660"
+     y="616.0"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+     font-size="14"
+     font-weight="400"
+     fill="#0b0b0b"
+     id="text404">take_along_axis</text>
+  <rect
+     x="970.6"
+     y="372.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect404" />
+  <rect
+     x="970.6"
+     y="390.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect405" />
+  <rect
+     x="970.6"
+     y="408.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect406" />
+  <rect
+     x="970.6"
+     y="426.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect407" />
+  <rect
+     x="970.6"
+     y="444.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect408" />
+  <rect
+     x="970.6"
+     y="462.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect409" />
+  <rect
+     x="970.6"
+     y="480.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect410" />
+  <rect
+     x="970.6"
+     y="498.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect411" />
+  <text
+     x="979.0"
+     y="532"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13"
+     font-weight="400"
+     fill="#6b6a65"
+     id="text411">(B, T)</text>
+  <rect
+     x="970.6"
+     y="560.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect412" />
+  <rect
+     x="970.6"
+     y="578.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect413" />
+  <rect
+     x="970.6"
+     y="596.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect414" />
+  <rect
+     x="970.6"
+     y="614.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect415" />
+  <rect
+     x="970.6"
+     y="632.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect416" />
+  <rect
+     x="970.6"
+     y="650.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect417" />
+  <rect
+     x="970.6"
+     y="668.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect418" />
+  <rect
+     x="970.6"
+     y="686.6"
+     width="16.8"
+     height="16.8"
+     rx="1.5"
+     fill="#7f77dd"
+     stroke="#534ab7"
+     stroke-width="1.2"
+     id="rect419" />
+  <text
+     x="979.0"
+     y="720"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13"
+     font-weight="400"
+     fill="#6b6a65"
+     id="text419">(B, T)</text>
+  <path
+     d="M988 444.0 L1030 444.0 L1030 522.0"
+     fill="none"
+     stroke="#898781"
+     stroke-width="1.6"
+     marker-end="url(#arrow)"
+     id="path419" />
+  <path
+     d="M988 632.0 L1030 632.0 L1030 554.0"
+     fill="none"
+     stroke="#898781"
+     stroke-width="1.6"
+     marker-end="url(#arrow)"
+     id="path420" />
+  <circle
+     cx="1030"
+     cy="538.0"
+     r="14"
+     fill="#fcfcfb"
+     stroke="#898781"
+     stroke-width="1.6"
+     id="circle420" />
+  <text
+     x="1030"
+     y="538.0"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="18"
+     font-weight="500"
+     fill="#0b0b0b"
+     id="text420">−</text>
+  <path
+     d="M1044 538.0 L1066 538.0"
+     fill="none"
+     stroke="#898781"
+     stroke-width="1.6"
+     marker-end="url(#arrow)"
+     id="path421" />
+  <rect
+     x="1070"
+     y="518.0"
+     width="110"
+     height="40"
+     rx="9"
+     fill="#fcfcfb"
+     stroke="#b8b6af"
+     stroke-width="1"
+     id="rect421" />
+  <text
+     x="1125"
+     y="538.0"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="15"
+     font-weight="500"
+     fill="#0b0b0b"
+     id="text421">loss</text>
+  <metadata
+     id="metadata421">
+    <c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyNDc1N2MzMy0xOTY3LTRjNGUtYmFhNi0xODc4MDhkYTNhN2YAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDZDxw4H4MvbSteqiEGA6xYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkZjI2MTRkNS02MDBmLTQ1YjktOWU2Yy1hMjU1Mzg5ZDhkMTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo5wZZsFC9oTHKzcfBUCgznQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggMuURiNRYhDQJxdj+fezG/XD2augofiPsLvBZK+OOWT6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIh2LQd0yzk/f8q578lp40IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICyZXjOvbDLxyci03VyKRZTpvJmAuxF9fJzHTED/rR40ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GdKCZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjI0NzU3YzMzLTE5NjctNGM0ZS1iYWE2LTE4NzgwOGRhM2E3Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjViMDE3NGE1LWE5ZTgtNGI1My1hM2E0LTFmNzkzOWVmOTUyYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAy5RGI1FiENAnF2P597Mb9cPZq6Ch+I+wu8Fkr445ZPqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg2J2KzM6ZuylEyEAlSEszr+8UmNnYyEnsHytmD5/K+42iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggZYwFy1O7AF92F2BQ+syrdrYqnC6aRgSW3N15Fc9C+z90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFl8iFxIk8CQNPrOC+a440ljHwdbl3o0qMH4w09Qmv703fBrgygFlfB/pN6uGaRkLPfnRq0eOnq6YFHkaYrZ30E=</c2pa:manifest>
+  </metadata>
+  <text
+     x="652.24353"
+     y="54.521858"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13px"
+     font-weight="500"
+     fill="#712b13"
+     id="text422"
+     style="font-weight:500;font-size:13px;font-family:ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;dominant-baseline:central;text-anchor:middle;fill:#712b13"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;-inkscape-font-specification:'ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
+       id="tspan422">BT(V -1) Unused value</tspan></text>
+  <text
+     x="654.83051"
+     y="387.37946"
+     text-anchor="middle"
+     dominant-baseline="central"
+     font-family="ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="13px"
+     font-weight="500"
+     fill="#712b13"
+     id="text423"
+     style="font-weight:500;font-size:13px;font-family:ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;dominant-baseline:central;text-anchor:middle;fill:#5dcaa5;fill-opacity:1"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:ui-sans-serif, system-ui, '-apple-system', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;-inkscape-font-specification:'ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#5dcaa5;fill-opacity:1"
+       id="tspan423">Everything is used</tspan></text>
+</svg>

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="2314"
+   height="590"
+   viewBox="0 0 2314 590"
+   role="img"
+   aria-labelledby="title description"
+   version="1.1"
+   id="svg34"
+   sodipodi:docname="loss-scaling.svg"
+   inkscape:version="1.3.1 (91b66b0, 2023-11-16)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs34" />
+  <sodipodi:namedview
+     id="namedview34"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.45980985"
+     inkscape:cx="1226.594"
+     inkscape:cy="370.80545"
+     inkscape:window-width="1920"
+     inkscape:window-height="944"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg34" />
+  <title
+     id="title">Loss scaling prevents tiny fp16 values from becoming zero</title>
+  <desc
+     id="description">Three illustrative rows add two values of 1e-8. fp32 keeps a nonzero sum. fp16 without scaling converts both values to zero. With loss scaling, each value is multiplied by 1024 before entering fp16. Their nonzero sum is converted to fp32 before division by 1024.</desc>
+  <style
+     id="style1">
+text { font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif; fill: #24292f; }
+.number { font-family: ui-monospace, &quot;SFMono-Regular&quot;, Consolas, monospace; font-size: 24px; font-variant-numeric: tabular-nums; text-anchor: middle; }
+.heading { font-size: 24px; font-weight: 650; text-anchor: middle; }
+.label { font-size: 27px; font-weight: 650; }
+.note { font-size: 22px; fill: #59636f; }
+.operator { font-size: 28px; fill: #59636f; text-anchor: middle; }
+</style>
+  <rect
+     width="2314"
+     height="590"
+     fill="white"
+     id="rect1" />
+  <text
+     x="35"
+     y="40"
+     font-size="30"
+     font-weight="650"
+     id="text1">1e-8 + 1e-8</text>
+  <text
+     x="759.58002"
+     y="98"
+     class="heading"
+     id="text2">Values</text>
+  <text
+     x="1395.2"
+     y="98"
+     class="heading"
+     id="text3">Sum</text>
+  <text
+     x="2087.28"
+     y="98"
+     class="heading"
+     id="text4">fp32 value for the update</text>
+  <path
+     d="M35 121 H2279"
+     stroke="#b8c2cc"
+     id="path4" />
+  <text
+     x="35"
+     y="189"
+     class="label"
+     id="text5">fp32</text>
+  <text
+     x="35"
+     y="226"
+     class="note"
+     id="text6">No scaling</text>
+  <text
+     x="573.18"
+     y="210"
+     class="number"
+     style="fill:#24292f"
+     id="text7"><title
+   id="title6">Exact stored value: 9.99999993922529029077850282192230224609375E-9</title>9.99999993922529e-09</text>
+  <text
+     x="759.58"
+     y="210"
+     class="operator"
+     id="text8">+</text>
+  <text
+     x="945.98"
+     y="210"
+     class="number"
+     style="fill:#24292f"
+     id="text9"><title
+   id="title8">Exact stored value: 9.99999993922529029077850282192230224609375E-9</title>9.99999993922529e-09</text>
+  <text
+     x="1169.16"
+     y="210"
+     class="operator"
+     id="text10">=</text>
+  <text
+     x="1395.2"
+     y="210"
+     class="number"
+     style="fill:#24292f"
+     id="text11"><title
+   id="title10">Exact stored value: 1.99999998784505805815570056438446044921875E-8</title>1.999999987845058e-08</text>
+  <text
+     x="1741.24"
+     y="175"
+     class="note"
+     text-anchor="middle"
+     id="text12">Already fp32</text>
+  <text
+     x="1741.24"
+     y="214"
+     class="operator"
+     id="text13">→</text>
+  <text
+     x="2087.28"
+     y="210"
+     class="number"
+     style="fill:#24292f"
+     id="text14"><title
+   id="title13">Exact stored value: 1.99999998784505805815570056438446044921875E-8</title>1.999999987845058e-08</text>
+  <path
+     d="M35 276 H2279"
+     stroke="#d8dde3"
+     id="path14" />
+  <text
+     x="35"
+     y="334"
+     class="label"
+     id="text15">fp16</text>
+  <text
+     x="35"
+     y="371"
+     class="note"
+     id="text16">Without loss scaling</text>
+  <text
+     x="697.62"
+     y="355"
+     class="number"
+     style="fill:#a52c33"
+     id="text17"><title
+   id="title16">Exact stored value: 0</title>0.0</text>
+  <text
+     x="759.58"
+     y="355"
+     class="operator"
+     id="text18">+</text>
+  <text
+     x="821.54"
+     y="355"
+     class="number"
+     style="fill:#a52c33"
+     id="text19"><title
+   id="title18">Exact stored value: 0</title>0.0</text>
+  <text
+     x="1169.16"
+     y="355"
+     class="operator"
+     id="text20">=</text>
+  <text
+     x="1395.2"
+     y="355"
+     class="number"
+     style="fill:#a52c33"
+     id="text21"><title
+   id="title20">Exact stored value: 0</title>0.0</text>
+  <text
+     x="1741.24"
+     y="320"
+     class="note"
+     text-anchor="middle"
+     id="text22">Cast to fp32</text>
+  <text
+     x="1741.24"
+     y="359"
+     class="operator"
+     id="text23">→</text>
+  <text
+     x="2087.28"
+     y="355"
+     class="number"
+     style="fill:#a52c33"
+     id="text24"><title
+   id="title23">Exact stored value: 0</title>0.0</text>
+  <path
+     d="M35 421 H2279"
+     stroke="#d8dde3"
+     id="path24" />
+  <rect
+     x="20"
+     y="432"
+     width="2274"
+     height="140"
+     fill="#f0f7f3"
+     id="rect24" />
+  <text
+     x="35"
+     y="479"
+     class="label"
+     id="text25">fp16</text>
+  <text
+     x="35"
+     y="516"
+     class="note"
+     id="text26">With loss scaling: C = 1024</text>
+  <text
+     x="558.54"
+     y="500"
+     class="number"
+     style="fill:#24292f"
+     id="text27"><title
+   id="title26">Exact stored value: 0.0000102519989013671875</title>1.0251998901367188e-05</text>
+  <text
+     x="759.58"
+     y="500"
+     class="operator"
+     id="text28">+</text>
+  <text
+     x="960.62"
+     y="500"
+     class="number"
+     style="fill:#24292f"
+     id="text29"><title
+   id="title28">Exact stored value: 0.0000102519989013671875</title>1.0251998901367188e-05</text>
+  <text
+     x="1169.16"
+     y="500"
+     class="operator"
+     id="text30">=</text>
+  <text
+     x="1395.2"
+     y="500"
+     class="number"
+     style="fill:#24292f"
+     id="text31"><title
+   id="title30">Exact stored value: 0.000020503997802734375</title>2.0503997802734375e-05</text>
+  <text
+     x="1741.24"
+     y="465"
+     class="note"
+     text-anchor="middle"
+     id="text32">Cast to fp32, then ÷ 1024</text>
+  <text
+     x="1741.24"
+     y="504"
+     class="operator"
+     id="text33">→</text>
+  <text
+     x="2087.28"
+     y="500"
+     class="number"
+     style="fill:#24292f"
+     id="text34"><title
+   id="title33">Exact stored value: 2.00234353542327880859375E-8</title>2.0023435354232788e-08</text>
+</svg>

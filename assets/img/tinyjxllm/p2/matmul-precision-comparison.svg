@@ -1,0 +1,949 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="2702"
+   height="980"
+   viewBox="0 0 2702 980"
+   role="img"
+   aria-labelledby="title description"
+   version="1.1"
+   id="svg117"
+   sodipodi:docname="matmul-precision-comparison.svg"
+   inkscape:version="1.3.1 (91b66b0, 2023-11-16)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs117" />
+  <sodipodi:namedview
+     id="namedview117"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.55689239"
+     inkscape:cx="1298.276"
+     inkscape:cy="360.03365"
+     inkscape:window-width="1392"
+     inkscape:window-height="944"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg117" />
+  <title
+     id="title">Matrix multiplication in fp32, fp16, and bf16</title>
+  <desc
+     id="description">Four examples compare two by two matrix products: nearby values, large and small contributions, large products, and small products. The Expected column gives the exact product of the supplied decimal values. The following columns give the JAX results in fp32, fp16, and bf16, using full Python float representations; each entry's title includes its exact decimal expansion.</desc>
+  <style
+     id="style1">
+text { font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif; fill: #24292f; }
+.number { font-family: ui-monospace, &quot;SFMono-Regular&quot;, Consolas, monospace; font-size: 22px; text-anchor: end; font-variant-numeric: tabular-nums; }
+.heading { font-size: 23px; font-weight: 650; text-anchor: middle; }
+.label { font-size: 21px; font-weight: 600; }
+.note { font-size: 19px; fill: #59636f; }
+.operator { font-family: ui-monospace, &quot;SFMono-Regular&quot;, Consolas, monospace; font-size: 28px; text-anchor: middle; fill: #59636f; }
+.bracket { fill: none; stroke: #59636f; stroke-width: 1.7; }
+</style>
+  <rect
+     width="2702"
+     height="980"
+     fill="white"
+     id="rect1" />
+  <text
+     x="42"
+     y="36"
+     font-size="27"
+     font-weight="650"
+     id="text1">The same matrix product, in three formats</text>
+  <text
+     x="155.52"
+     y="129"
+     class="heading"
+     id="text3">A</text>
+  <text
+     x="446.56"
+     y="129"
+     class="heading"
+     id="text4">B</text>
+  <text
+     x="758.31"
+     y="129"
+     class="heading"
+     id="text5">Expected</text>
+  <text
+     x="1233.36"
+     y="129"
+     class="heading"
+     id="text6">fp32 result</text>
+  <text
+     x="1775.51"
+     y="129"
+     class="heading"
+     id="text7">fp16 result</text>
+  <text
+     x="2331.08"
+     y="129"
+     class="heading"
+     id="text8">bf16 result</text>
+  <path
+     d="M42 151 H2660"
+     stroke="#b8c2cc"
+     id="path8" />
+  <text
+     x="42"
+     y="188"
+     class="label"
+     id="text9">1. Nearby values</text>
+  <path
+     class="bracket"
+     d="M69.42 219 h-11 v83 h11 M241.62 219 h11 v83 h-11"
+     id="path9" />
+  <text
+     x="142.52"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text10"><title
+   id="title9">Exact value: 1.0</title>1</text>
+  <text
+     x="235.62"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text11"><title
+   id="title10">Exact value: 1.002</title>1.002</text>
+  <text
+     x="142.52"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text12"><title
+   id="title11">Exact value: 1.002</title>1.002</text>
+  <text
+     x="235.62"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text13"><title
+   id="title12">Exact value: 1.0</title>1</text>
+  <path
+     class="bracket"
+     d="M407.43 219 h-11 v83 h11 M485.69 219 h11 v83 h-11"
+     id="path13" />
+  <text
+     x="440.27"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text14"><title
+   id="title13">Exact value: 1.0</title>1</text>
+  <text
+     x="479.69"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text15"><title
+   id="title14">Exact value: 1.0</title>1</text>
+  <text
+     x="440.27"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text16"><title
+   id="title15">Exact value: -1.0</title>-1</text>
+  <text
+     x="479.69"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text17"><title
+   id="title16">Exact value: 1.0</title>1</text>
+  <path
+     class="bracket"
+     d="M665.5 219 h-11 v83 h11 M851.12 219 h11 v83 h-11"
+     id="path17" />
+  <text
+     x="752.02"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text18"><title
+   id="title17">Exact value: -0.0020</title>-0.002</text>
+  <text
+     x="845.12"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text19"><title
+   id="title18">Exact value: 2.0020</title>2.002</text>
+  <text
+     x="752.02"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text20"><title
+   id="title19">Exact value: 0.0020</title>0.002</text>
+  <text
+     x="845.12"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text21"><title
+   id="title20">Exact value: 2.0020</title>2.002</text>
+  <path
+     class="bracket"
+     d="M959.38 219 h-11 v83 h11 M1507.34 219 h11 v83 h-11"
+     id="path21" />
+  <text
+     x="1247.2"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text22"><title
+   id="title21">Exact value: -0.00199997425079345703125</title>-0.001999974250793457</text>
+  <text
+     x="1501.34"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text23"><title
+   id="title22">Exact value: 2.00199985504150390625</title>2.001999855041504</text>
+  <text
+     x="1247.2"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text24"><title
+   id="title23">Exact value: 0.00199997425079345703125</title>0.001999974250793457</text>
+  <text
+     x="1501.34"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text25"><title
+   id="title24">Exact value: 2.00199985504150390625</title>2.001999855041504</text>
+  <path
+     class="bracket"
+     d="M1602.18 219 h-11 v83 h11 M1948.84 219 h11 v83 h-11"
+     id="path25" />
+  <text
+     x="1769.22"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text26"><title
+   id="title25">Exact value: -0.001953125</title>-0.001953125</text>
+  <text
+     x="1942.84"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text27"><title
+   id="title26">Exact value: 2.001953125</title>2.001953125</text>
+  <text
+     x="1769.22"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text28"><title
+   id="title27">Exact value: 0.001953125</title>0.001953125</text>
+  <text
+     x="1942.84"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text29"><title
+   id="title28">Exact value: 2.001953125</title>2.001953125</text>
+  <path
+     class="bracket"
+     d="M2271.82 219 h-11 v83 h11 M2390.34 219 h11 v83 h-11"
+     id="path29" />
+  <text
+     x="2318.08"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text30"><title
+   id="title29">Exact value: 0</title>0.0</text>
+  <text
+     x="2384.34"
+     y="248"
+     class="number"
+     style="fill:#24292f"
+     id="text31"><title
+   id="title30">Exact value: 2</title>2.0</text>
+  <text
+     x="2318.08"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text32"><title
+   id="title31">Exact value: 0</title>0.0</text>
+  <text
+     x="2384.34"
+     y="289"
+     class="number"
+     style="fill:#24292f"
+     id="text33"><title
+   id="title32">Exact value: 2</title>2.0</text>
+  <text
+     x="301.04"
+     y="268"
+     class="operator"
+     id="text34">@</text>
+  <text
+     x="599.08"
+     y="268"
+     class="operator"
+     id="text35">→</text>
+  <path
+     d="M42 346 H2660"
+     stroke="#d8dde3"
+     id="path35" />
+  <rect
+     x="27"
+     y="347"
+     width="2648"
+     height="191"
+     fill="#f6f8fa"
+     id="rect35" />
+  <text
+     x="42"
+     y="380"
+     class="label"
+     id="text36">2. Large and small contributions</text>
+  <path
+     class="bracket"
+     d="M82.84 411 h-11 v83 h11 M228.2 411 h11 v83 h-11"
+     id="path36" />
+  <text
+     x="142.52"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text37"><title
+   id="title36">Exact value: 1000.0</title>1000</text>
+  <text
+     x="222.2"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text38"><title
+   id="title37">Exact value: 0.1</title>0.1</text>
+  <text
+     x="142.52"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text39"><title
+   id="title38">Exact value: 1000.0</title>1000</text>
+  <text
+     x="222.2"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text40"><title
+   id="title39">Exact value: 0.01</title>0.01</text>
+  <path
+     class="bracket"
+     d="M407.43 411 h-11 v83 h11 M485.69 411 h11 v83 h-11"
+     id="path40" />
+  <text
+     x="426.85"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text41"><title
+   id="title40">Exact value: 1.0</title>1</text>
+  <text
+     x="479.69"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text42"><title
+   id="title41">Exact value: 1.0</title>1</text>
+  <text
+     x="426.85"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text43"><title
+   id="title42">Exact value: 1.0</title>1</text>
+  <text
+     x="479.69"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text44"><title
+   id="title43">Exact value: -1.0</title>-1</text>
+  <path
+     class="bracket"
+     d="M652.08 411 h-11 v83 h11 M864.54 411 h11 v83 h-11"
+     id="path44" />
+  <text
+     x="752.02"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text45"><title
+   id="title44">Exact value: 1000.10</title>1000.1</text>
+  <text
+     x="858.54"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text46"><title
+   id="title45">Exact value: 999.90</title>999.9</text>
+  <text
+     x="752.02"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text47"><title
+   id="title46">Exact value: 1000.010</title>1000.01</text>
+  <text
+     x="858.54"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text48"><title
+   id="title47">Exact value: 999.990</title>999.99</text>
+  <path
+     class="bracket"
+     d="M979.51 411 h-11 v83 h11 M1487.21 411 h11 v83 h-11"
+     id="path48" />
+  <text
+     x="1227.07"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text49"><title
+   id="title48">Exact value: 1000.0999755859375</title>1000.0999755859375</text>
+  <text
+     x="1481.21"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text50"><title
+   id="title49">Exact value: 999.9000244140625</title>999.9000244140625</text>
+  <text
+     x="1227.07"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text51"><title
+   id="title50">Exact value: 1000.010009765625</title>1000.010009765625</text>
+  <text
+     x="1481.21"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text52"><title
+   id="title51">Exact value: 999.989990234375</title>999.989990234375</text>
+  <path
+     class="bracket"
+     d="M1675.99 411 h-11 v83 h11 M1875.03 411 h11 v83 h-11"
+     id="path52" />
+  <text
+     x="1762.51"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text53"><title
+   id="title52">Exact value: 1000</title>1000.0</text>
+  <text
+     x="1869.03"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text54"><title
+   id="title53">Exact value: 1000</title>1000.0</text>
+  <text
+     x="1762.51"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text55"><title
+   id="title54">Exact value: 1000</title>1000.0</text>
+  <text
+     x="1869.03"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text56"><title
+   id="title55">Exact value: 1000</title>1000.0</text>
+  <path
+     class="bracket"
+     d="M2231.56 411 h-11 v83 h11 M2430.6 411 h11 v83 h-11"
+     id="path56" />
+  <text
+     x="2318.08"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text57"><title
+   id="title56">Exact value: 1000</title>1000.0</text>
+  <text
+     x="2424.6"
+     y="440"
+     class="number"
+     style="fill:#24292f"
+     id="text58"><title
+   id="title57">Exact value: 1000</title>1000.0</text>
+  <text
+     x="2318.08"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text59"><title
+   id="title58">Exact value: 1000</title>1000.0</text>
+  <text
+     x="2424.6"
+     y="481"
+     class="number"
+     style="fill:#24292f"
+     id="text60"><title
+   id="title59">Exact value: 1000</title>1000.0</text>
+  <text
+     x="301.04"
+     y="460"
+     class="operator"
+     id="text61">@</text>
+  <text
+     x="599.08"
+     y="460"
+     class="operator"
+     id="text62">→</text>
+  <path
+     d="M42 538 H2660"
+     stroke="#d8dde3"
+     id="path62" />
+  <text
+     x="42"
+     y="572"
+     class="label"
+     id="text63">3. Large products</text>
+  <path
+     class="bracket"
+     d="M89.55 603 h-11 v83 h11 M221.49 603 h11 v83 h-11"
+     id="path63" />
+  <text
+     x="135.81"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text64"><title
+   id="title63">Exact value: 300.0</title>300</text>
+  <text
+     x="215.49"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text65"><title
+   id="title64">Exact value: 300.0</title>300</text>
+  <text
+     x="135.81"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text66"><title
+   id="title65">Exact value: 300.0</title>300</text>
+  <text
+     x="215.49"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text67"><title
+   id="title66">Exact value: -300.0</title>-300</text>
+  <path
+     class="bracket"
+     d="M380.59 603 h-11 v83 h11 M512.53 603 h11 v83 h-11"
+     id="path67" />
+  <text
+     x="426.85"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text68"><title
+   id="title67">Exact value: 300.0</title>300</text>
+  <text
+     x="506.53"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text69"><title
+   id="title68">Exact value: 300.0</title>300</text>
+  <text
+     x="426.85"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text70"><title
+   id="title69">Exact value: 300.0</title>300</text>
+  <text
+     x="506.53"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text71"><title
+   id="title70">Exact value: -300.0</title>-300</text>
+  <path
+     class="bracket"
+     d="M658.79 603 h-11 v83 h11 M857.83 603 h11 v83 h-11"
+     id="path71" />
+  <text
+     x="745.31"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text72"><title
+   id="title71">Exact value: 180000.00</title>180000</text>
+  <text
+     x="851.83"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text73"><title
+   id="title72">Exact value: 0.00</title>0</text>
+  <text
+     x="745.31"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text74"><title
+   id="title73">Exact value: 0.00</title>0</text>
+  <text
+     x="851.83"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text75"><title
+   id="title74">Exact value: 180000.00</title>180000</text>
+  <path
+     class="bracket"
+     d="M1107 603 h-11 v83 h11 M1359.72 603 h11 v83 h-11"
+     id="path75" />
+  <text
+     x="1220.36"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text76"><title
+   id="title75">Exact value: 180000</title>180000.0</text>
+  <text
+     x="1353.72"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text77"><title
+   id="title76">Exact value: 0</title>0.0</text>
+  <text
+     x="1220.36"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text78"><title
+   id="title77">Exact value: 0</title>0.0</text>
+  <text
+     x="1353.72"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text79"><title
+   id="title78">Exact value: 180000</title>180000.0</text>
+  <path
+     class="bracket"
+     d="M1716.25 603 h-11 v83 h11 M1834.77 603 h11 v83 h-11"
+     id="path79" />
+  <text
+     x="1762.51"
+     y="632"
+     class="number"
+     style="fill:#a52c33"
+     id="text80"><title
+   id="title79">Exact value: inf</title>inf</text>
+  <text
+     x="1828.77"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text81"><title
+   id="title80">Exact value: 0</title>0.0</text>
+  <text
+     x="1762.51"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text82"><title
+   id="title81">Exact value: 0</title>0.0</text>
+  <text
+     x="1828.77"
+     y="673"
+     class="number"
+     style="fill:#a52c33"
+     id="text83"><title
+   id="title82">Exact value: inf</title>inf</text>
+  <path
+     class="bracket"
+     d="M2204.72 603 h-11 v83 h11 M2457.44 603 h11 v83 h-11"
+     id="path83" />
+  <text
+     x="2318.08"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text84"><title
+   id="title83">Exact value: 180224</title>180224.0</text>
+  <text
+     x="2451.44"
+     y="632"
+     class="number"
+     style="fill:#24292f"
+     id="text85"><title
+   id="title84">Exact value: 0</title>0.0</text>
+  <text
+     x="2318.08"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text86"><title
+   id="title85">Exact value: 0</title>0.0</text>
+  <text
+     x="2451.44"
+     y="673"
+     class="number"
+     style="fill:#24292f"
+     id="text87"><title
+   id="title86">Exact value: 180224</title>180224.0</text>
+  <text
+     x="301.04"
+     y="652"
+     class="operator"
+     id="text88">@</text>
+  <text
+     x="599.08"
+     y="652"
+     class="operator"
+     id="text89">→</text>
+  <path
+     d="M42 730 H2660"
+     stroke="#d8dde3"
+     id="path89" />
+  <rect
+     x="27"
+     y="731"
+     width="2648"
+     height="191"
+     fill="#f6f8fa"
+     id="rect89" />
+  <text
+     x="42"
+     y="764"
+     class="label"
+     id="text90">4. Small products</text>
+  <path
+     class="bracket"
+     d="M56 795 h-11 v83 h11 M255.04 795 h11 v83 h-11"
+     id="path90" />
+  <text
+     x="142.52"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text91"><title
+   id="title90">Exact value: 0.0001</title>0.0001</text>
+  <text
+     x="249.04"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text92"><title
+   id="title91">Exact value: 0.0001</title>0.0001</text>
+  <text
+     x="142.52"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text93"><title
+   id="title92">Exact value: 0.0001</title>0.0001</text>
+  <text
+     x="249.04"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text94"><title
+   id="title93">Exact value: 0.0001</title>0.0001</text>
+  <path
+     class="bracket"
+     d="M347.04 795 h-11 v83 h11 M546.08 795 h11 v83 h-11"
+     id="path94" />
+  <text
+     x="433.56"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text95"><title
+   id="title94">Exact value: 0.0001</title>0.0001</text>
+  <text
+     x="540.08"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text96"><title
+   id="title95">Exact value: 0.0001</title>0.0001</text>
+  <text
+     x="433.56"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text97"><title
+   id="title96">Exact value: 0.0001</title>0.0001</text>
+  <text
+     x="540.08"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text98"><title
+   id="title97">Exact value: 0.0001</title>0.0001</text>
+  <path
+     class="bracket"
+     d="M685.63 795 h-11 v83 h11 M830.99 795 h11 v83 h-11"
+     id="path98" />
+  <text
+     x="745.31"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text99"><title
+   id="title98">Exact value: 2E-8</title>2e-8</text>
+  <text
+     x="824.99"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text100"><title
+   id="title99">Exact value: 2E-8</title>2e-8</text>
+  <text
+     x="745.31"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text101"><title
+   id="title100">Exact value: 2E-8</title>2e-8</text>
+  <text
+     x="824.99"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text102"><title
+   id="title101">Exact value: 2E-8</title>2e-8</text>
+  <path
+     class="bracket"
+     d="M932.54 795 h-11 v83 h11 M1534.18 795 h11 v83 h-11"
+     id="path102" />
+  <text
+     x="1220.36"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text103"><title
+   id="title102">Exact value: 1.9999998102093741181306540966033935546875E-8</title>1.999999810209374e-08</text>
+  <text
+     x="1528.18"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text104"><title
+   id="title103">Exact value: 1.9999998102093741181306540966033935546875E-8</title>1.999999810209374e-08</text>
+  <text
+     x="1220.36"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text105"><title
+   id="title104">Exact value: 1.9999998102093741181306540966033935546875E-8</title>1.999999810209374e-08</text>
+  <text
+     x="1528.18"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text106"><title
+   id="title105">Exact value: 1.9999998102093741181306540966033935546875E-8</title>1.999999810209374e-08</text>
+  <path
+     class="bracket"
+     d="M1716.25 795 h-11 v83 h11 M1834.77 795 h11 v83 h-11"
+     id="path106" />
+  <text
+     x="1762.51"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text107"><title
+   id="title106">Exact value: 0</title>0.0</text>
+  <text
+     x="1828.77"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text108"><title
+   id="title107">Exact value: 0</title>0.0</text>
+  <text
+     x="1762.51"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text109"><title
+   id="title108">Exact value: 0</title>0.0</text>
+  <text
+     x="1828.77"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text110"><title
+   id="title109">Exact value: 0</title>0.0</text>
+  <path
+     class="bracket"
+     d="M2016.84 795 h-11 v83 h11 M2645.32 795 h11 v83 h-11"
+     id="path110" />
+  <text
+     x="2318.08"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text111"><title
+   id="title110">Exact value: 2.00234353542327880859375E-8</title>2.0023435354232788e-08</text>
+  <text
+     x="2639.32"
+     y="824"
+     class="number"
+     style="fill:#24292f"
+     id="text112"><title
+   id="title111">Exact value: 2.00234353542327880859375E-8</title>2.0023435354232788e-08</text>
+  <text
+     x="2318.08"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text113"><title
+   id="title112">Exact value: 2.00234353542327880859375E-8</title>2.0023435354232788e-08</text>
+  <text
+     x="2639.32"
+     y="865"
+     class="number"
+     style="fill:#24292f"
+     id="text114"><title
+   id="title113">Exact value: 2.00234353542327880859375E-8</title>2.0023435354232788e-08</text>
+  <text
+     x="301.04"
+     y="844"
+     class="operator"
+     id="text115">@</text>
+  <text
+     x="599.08"
+     y="844"
+     class="operator"
+     id="text116">→</text>
+</svg>
