@@ -46,7 +46,7 @@ toc:
   - name: What is next?
 ---
 
-In part 1, we built a language model and its training loop from scratch in JAX. In this second part, we turn to training performance: where does our code spend its time, how much memory does it need, and what can we improve? 
+In part 1, we built a language model and its training loop from scratch in JAX. In this second part, we turn to training performance: where does our code spend its time, how much memory does it need, and what can we improve?
 
 Practically, we will focus on two things: profiling JAX code and reading traces, and implementing mixed-precision training.
 
@@ -56,7 +56,13 @@ The code for this series is available on [GitHub](https://github.com/AmineAndam0
 
 ### Estimating FLOPs and memory
 
-Before recording traces, we can get a quick estimate of the FLOPs and memory needed by one training step. We use `cost_memory_analysis` from `transformer.py` for this. It compiles our jitted `train_step` for the inputs we give it, then asks the compiled function for these estimates:
+Before recording traces, we can get a quick estimate of the FLOPs and memory needed by one training step. We use  `cost_analysis` and `memory_analysis` functions from JAX. They give us approximations for:
+
+- **FLOPs:** the estimated number of floating-point operations for one training step.
+- **Bytes accessed:** the estimated amount of data read and written during one training step
+- **`args`:** memory for the inputs: the model, optimizer state, and batch.
+- **`out`:** memory for the outputs: the updated model, optimizer state, and returned metrics.
+- **`temp`:** is the peak memory during training, for example: weights+ activations+gradients.
 
 ```python
 def cost_memory_analysis(train_step, args):
@@ -78,15 +84,6 @@ def cost_memory_analysis(train_step, args):
     )
 ```
 
-Here is how to read the output:
-
-- **FLOPs:** the estimated number of floating-point operations for one training step.
-- **Bytes accessed:** the estimated amount of data read and written during one training step
-- **`args`:** memory for the inputs: the model, optimizer state, and batch.
-- **`out`:** memory for the outputs: the updated model, optimizer state, and returned metrics.
-- **`temp`:** is the peak memory during training, for example: weights+ activations+gradients.
-- **`total`:** it is **`args`**  + **`temp`** + **`out`**  .
-
 These estimates can differ across hardware and JAX/jaxlib versions because the compiled operations and memory allocation can differ. For example, all three runs below use a model with 22M parameters:
 
 | Statistic            | RTX GPU         | M1 CPU          | T4 GPU        |
@@ -97,7 +94,6 @@ These estimates can differ across hardware and JAX/jaxlib versions because the c
 | `temp` memory (GiB)  | 2.18            | 3.95            | 2.18          |
 | `args` memory (GiB)  | 0.25            | 0.25            | 0.25          |
 | `out` memory (GiB)   | 0.25            | 0.25            | 0.25          |
-
 
 In `training.py`, we call this after loading the first batch and before calling `train_step`.
 
