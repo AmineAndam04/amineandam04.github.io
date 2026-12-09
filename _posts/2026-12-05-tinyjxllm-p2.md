@@ -46,9 +46,11 @@ toc:
   - name: What is next?
 ---
 
-The goal of the second part of our series "Build LLMs in JAX from scratch" is to optimize our code from part 1. First, we will learn how to profile JAX code using Xprof. We will show how to prepare the code for profiling. Then we will explain how to use and interpret the profiling traces. Later, we will introduce some optimizations for our code.
+In part 1, we built a language model and its training loop from scratch in JAX. In this second part, we turn to training performance: where does our code spend its time, how much memory does it need, and what can we improve? 
 
-Then, we will cover mixed precision training.
+Practically, we will focus on two things: profiling JAX code and reading traces, and implementing mixed-precision training.
+
+The code for this series is available on [GitHub](https://github.com/AmineAndam04/tinyjxllm).
 
 ## Profiling JAX code
 
@@ -79,13 +81,13 @@ def cost_memory_analysis(train_step, args):
 Here is how to read the output:
 
 - **FLOPs:** the estimated number of floating-point operations for one training step.
-- **Bytes accessed:** the estimated amount of data read and written by the compiled operations. The same buffer can be accessed several times, so this can be much larger than the memory needed to hold the arrays.
+- **Bytes accessed:** the estimated amount of data read and written during one training step
 - **`args`:** memory for the inputs: the model, optimizer state, and batch.
 - **`out`:** memory for the outputs: the updated model, optimizer state, and returned metrics.
-- **`temp`:** memory for temporary buffers used during the computation.
-- **`total`:** estimated memory after accounting for shared input and output buffers: `args + out + temp - alias`. We subtract `alias` to avoid counting shared memory twice.
+- **`temp`:** is the peak memory during training, for example: weights+ activations+gradients.
+- **`total`:** it is **`args`**  + **`temp`** + **`out`**  .
 
-The sizes are printed in GiB. These are compiler estimates, and they can differ across hardware and JAX/jaxlib versions because the compiled operations and memory allocation can differ. For example, all three runs below use a model with 22,696,448 parameters:
+These estimates can differ across hardware and JAX/jaxlib versions because the compiled operations and memory allocation can differ. For example, all three runs below use a model with 22M parameters:
 
 | Statistic            | RTX GPU         | M1 CPU          | T4 GPU        |
 | -------------------- | --------------- | --------------- | ------------- |
@@ -96,16 +98,13 @@ The sizes are printed in GiB. These are compiler estimates, and they can differ 
 | `args` memory (GiB)  | 0.25            | 0.25            | 0.25          |
 | `out` memory (GiB)   | 0.25            | 0.25            | 0.25          |
 
-In these runs, `args` and `out` match, while the FLOPs, bytes accessed, and temporary memory estimates differ.
 
-In `training.py`, we call this after loading the first batch and before calling `train_step`. We only need to do it once:
+In `training.py`, we call this after loading the first batch and before calling `train_step`.
 
 ```python
 if t == 1:
     cost_memory_analysis(train_step, (model, optim_state, x, y))
 ```
-
-This gives us compiler estimates without running the training step. The compilation itself can take time, which we will see later in the trace.
 
 ### Profiling basics
 
